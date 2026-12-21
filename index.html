@@ -132,15 +132,15 @@ button{font:inherit;color:inherit}
 .sprite{position:relative;width:96px;height:96px;flex:none;image-rendering:pixelated;
   border:1px solid var(--hair-strong);border-radius:6px;overflow:hidden;
   background-color:#151710;background-repeat:no-repeat;background-position:0 0;
-  background-image:image-set(url('sheet-idle.png') 2x,url('sheet-idle@4x.png') 4x);
+  background-image:image-set(url('v4-idle.png') 2x,url('v4-idle@4x.png') 4x);
   background-size:384px 96px;animation:sheetIdle 1.32s steps(4) infinite;
   box-shadow:0 0 34px -16px var(--card)}
-.sprite.talk{background-image:image-set(url('sheet-talk.png') 2x,url('sheet-talk@4x.png') 4x);
-  background-size:576px 96px;animation:sheetTalk .54s steps(6) infinite}
-.sprite.think{background-image:image-set(url('sheet-think.png') 2x,url('sheet-think@4x.png') 4x);
+.sprite.talk{background-image:image-set(url('v4-talk.png') 2x,url('v4-talk@4x.png') 4x);
+  background-size:768px 96px;animation:sheetTalk .8s steps(8) infinite}
+.sprite.think{background-image:image-set(url('v4-think.png') 2x,url('v4-think@4x.png') 4x);
   background-size:96px 96px;animation:none}
 @keyframes sheetIdle{from{background-position-x:0}to{background-position-x:-384px}}
-@keyframes sheetTalk{from{background-position-x:0}to{background-position-x:-576px}}
+@keyframes sheetTalk{from{background-position-x:0}to{background-position-x:-768px}}
 .sprite .ph{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
 .sprite .ph svg{width:30px;height:30px;image-rendering:pixelated}
 body.sprite-ready .sprite .ph{display:none}
@@ -325,7 +325,7 @@ var CH_COLOR = {};
 CHAPTERS.forEach(function(c,i){ CH_COLOR[c.n] = c.extra ? '--c9' : RAMP[(i) % 8]; });
 
 /* ---- teacher sprite: 96px pixel sheets (idle 4, talk 6, think 1) ---- */
-var SPRITE_SHEET = 'sheet-idle.png';
+var SPRITE_SHEET = 'v4-idle.png';
 function probeSprite(){
   var im = new Image();
   im.onload = function(){ document.body.classList.add('sprite-ready'); };
